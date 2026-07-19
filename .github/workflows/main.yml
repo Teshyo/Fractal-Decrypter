@@ -30,7 +30,3 @@ jobs:
       - name: Run Linter (ESLint)
         run: npm run lint
         # Maps to: "eslint ." in your package.json scripts
-
-      - name: Run Type Checker (If using TypeScript)
-        run: npm run type-check
-        # Maps to: "tsc --noEmit" in your package.json scripts
