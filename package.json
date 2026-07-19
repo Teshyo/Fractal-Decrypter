@@ -15,6 +15,12 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
     "test": "git"
+  },
+  "devDependencies": {
+    "100": "^0.0.1",
+    "prettier": "^3.9.5"
   }
 }
