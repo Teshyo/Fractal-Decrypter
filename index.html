@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <title>Fractal Decrypter</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Hello guild warser <(0)v(0)></h1>
     <div style="display:flex;justify-content: center; align-items: center;">
-        <span id="characterNameDisplay" style="color:#c6d5e4"></span>
-         <p style="margin-left:4px"> inventory only</p></div>
+      <span id="characterNameDisplay" style="color:#c6d5e4"></span>
+      <p style="margin-left:4px"> inventory only</p></div>
     
     <p style="text-align: center;">Character name here:</p>
     <input id="characterInput" style="width:10%"/>
@@ -22,61 +23,142 @@
     <input id="keyInput" style="width:30%" type="password"/>
     <button id="enterKeyID">enter key</button>
 
-    <div class=container>
+    <div class=container-container>
+      <div class=container>
         <div class=output-container>
-        
-            <p><span id="characterNameDisplay"></span>
-            <p style="margin-left:12px;color:#FF953F">Fractal encryptions in inventory</p>
-            <div class=currency-container>
-                <p><span id="encryptionCountID"></span></p>
-                <div class="img-container">
-                    <img src="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png" alt="fractal encryption box img">
-                </div>
+          
+          <p><span id="characterNameDisplay"></span>
+          <p style="margin-left:12px;color:#FF953F">Fractal encryptions in inventory</p>
+          <div class=currency-container>
+            <p><span id="encryptionCountID"></span></p>
+            <div class="img-container">
+              <img src="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png" alt="fractal encryption box img">
             </div>
-</div>
+          </div>
+	</div>
 
         <div class=output-container>
-        
-            <p><span id="characterNameDisplay"></span>
-            <p style="margin-left:12px;color:#FF953F">Fractal encryptions in TP</p>
-            <div class=currency-container>
-                <p><span id="encryptionTpCountID"></span></p>
-                <div class="img-container">
-                    <img src="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png" alt="fractal encryption box img">
-                </div>
+          
+          <p><span id="characterNameDisplay"></span>
+          <p style="margin-left:12px;color:#FF953F">Fractal encryptions in TP</p>
+          <div class=currency-container>
+            <p><span id="encryptionTpCountID"></span></p>
+            <div class="img-container">
+              <img src="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png" alt="fractal encryption box img">
             </div>
+          </div>
         </div>
-    
+	
         <div class=output-container>
-            <p style="margin-left:12px;color:#FF953F">Gold in wallet</p>
-            <div class=currency-container>
-                <span id="goldCountID"></span>
-                <div class="mini-img-container">
-                    <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
-                </div>
-                <span id="silverCountID"></span>
-                <div class="mini-img-container">
-                    <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
-                </div>
-                <span id="copperCountID"></span>
-                <div class="mini-img-container">
-                    <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
-                </div>
+          <p style="margin-left:12px;color:#FF953F">Gold in wallet</p>
+          <div class=currency-container>
+            <span id="goldCountID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
             </div>
-        </div>
-        <div class=output-container>
-        
-            <p><span id="characterNameDisplay"></span>
-            <p style="margin-left:12px;color:#FF953F">Fractal encryption keys in inventory</p>
-            <div class=currency-container>
-                <p><span id="encryptionKeyCountID"></span></p>
-                <div class="img-container">
-                    <img src="https://wiki.guildwars2.com/images/f/f0/Fractal_Encryption_Key.png" alt="fractal encryption key img">
-                </div>
+            <span id="silverCountID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
             </div>
+            <span id="copperCountID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
+            </div>
+          </div>
         </div>
-    </div>
+	
+        <div class=output-container>        
+          <p><span id="characterNameDisplay"></span>
+          <p style="margin-left:12px;color:#FF953F">Fractal encryption keys in inventory</p>
+          <div class=currency-container>
+            <p><span id="encryptionKeyCountID"></span></p>
+            <div class="img-container">
+              <img src="https://wiki.guildwars2.com/images/f/f0/Fractal_Encryption_Key.png" alt="fractal encryption key img">
+            </div>
+          </div>
+        </div>
+	
+	
+      </div>
+      <div class=container>
+	<div class=output-container>
+          
+          <p style="margin-left:12px;color:#FF953F">Fractal encryptions remaining</p>
+          <div class=currency-container>
+            <p><span id="encryptionRemainingCountID"></span></p>
+            <div class="img-container">
+              <img src="https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png" alt="fractal encryption box img">
+            </div>
+          </div>
+	</div>
+	<div class=output-container>
+          <p style="margin-left:12px;color:#FF953F">Liquid gold earning est.</p>
+          <div class=currency-container>
+            <span id="goldEarnID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
+            </div>
+            <span id="silverEarnID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
+            </div>
+            <span id="copperEarnID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
+            </div>
+          </div>
+        </div>
+	
+	<div class=output-container>
+          <p style="margin-left:12px;color:#FF953F">Total gold est.</p>
+          <div class=currency-container>
+            <span id="goldEarnTotalID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
+            </div>
+            <span id="silverEarnTotalID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
+            </div>
+            <span id="copperEarnTotalID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
+            </div>
+          </div>
+	</div>
+
+	<div class=output-container>
+          <p style="margin-left:12px;color:#FF953F">Material gold earning est.</p>
+          <div class=currency-container>
+            <span id="goldMaterialEarnID"></span>
+            <div class="mini-img-container">
+	      <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
+            </div>
+            <span id="silverMaterialEarnID"></span>
+            <div class="mini-img-container">
+	      <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
+            </div>
+            <span id="copperMaterialEarnID"></span>
+            <div class="mini-img-container">
+	      <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
+            </div>
+          </div>
+	</div>
+	
+	<div class=output-container>        
+          <p><span id="characterNameDisplay"></span>
+          <p style="margin-left:12px;color:#FF953F">Fractal encryption keys left</p>
+          <div class=currency-container>
+            <p><span id="encryptionKeyLeftCountID"></span></p>
+            <div class="img-container">
+              <img src="https://wiki.guildwars2.com/images/f/f0/Fractal_Encryption_Key.png" alt="fractal encryption key img">
+            </div>
+          </div>
+        </div>
+      </div>	
+    </div> 
     <script src="access_token.js"></script>
     <script src="index.js"></script>
-</body>
+    <script src="earnings-est.js"></script>
+  </body>
 </html>

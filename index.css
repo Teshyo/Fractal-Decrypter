@@ -16,14 +16,21 @@ h1,p {
     max-width: 820px;
     margin: auto;
 }
+.container-container{
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: 820px;
+    margin: auto;
+}
 .output-container{
    display:flex;
    flex-direction: row;
    align-items: center;
    width: 400px;
-   margin: 8px;
    color: #c6d5e4;
-   margin-right: 2px;
    border:#434343;
    border-bottom: 1px #c6d5e4;
    border-width: 2px;
