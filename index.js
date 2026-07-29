@@ -1,12 +1,27 @@
+var targetCurrency;
+
 async function getWalletData() {
     $("#goldCountID").text("-");
     $("#silverCountID").text("-");
     $("#copperCountID").text("-");
+    
+    $("#goldEarnID").text("-");
+    $("#silverEarnID").text("-");
+    $("#copperEarnID").text("-");
+
+    $("#goldEarnTotalID").text("-");
+    $("#silverEarnTotalID").text("-");
+    $("#copperEarnTotalID").text("-");
+
+    $("#goldMaterialEarnID").text("-");
+    $("#silverMaterialEarnID").text("-");
+    $("#copperMaterialEarnID").text("-");
+
     const url = `https://api.guildwars2.com/v2/account/wallet?access_token=${localStorage.getItem('gw2_api_key')}`;
     const response = await fetch(url);
     const data = await response.json(); // This turns the JSON into a JavaScript array
 
-    const targetCurrency = data.find(item => item.id === 1);
+    targetCurrency = data.find(item => item.id === 1);
 
     if (targetCurrency) {
         gold = parseInt(targetCurrency.value / 10000);
@@ -67,12 +82,28 @@ $(document).ready(function () {
     $("#encryptionCountID").text("-");
     $("#encryptionTpCountID").text("-");
     $("#encryptionKeyCountID").text("-");
+    $("#encryptionRemainingCountID").text("-");
+    $("#encryptionKeyLeftCountID").text("-");
     
     // set values
-    getWalletData(); // gets gold only now
+    //getWalletData(); // gets gold only now
     if (localStorage.getItem('gw2_character_name')) {
-        getInventoryData(75919, "encryptionCountID"); // get fractal encryptions in selected char inv
-        getInventoryData(70438, "encryptionKeyCountID"); // 70438 encr key id
+	const runAfterAll = async () => {
+	    try{
+		
+		const res = await Promise.all([getInventoryData(75919, "encryptionCountID"),getInventoryData(70438, "encryptionKeyCountID"),getWalletData()])
+		calcEncryptionEarnings(parseInt($("#encryptionTpCountID").text())+parseInt($("#encryptionCountID").text()),parseInt($("#encryptionKeyCountID").text()));
+		//calcEncryptionEarnings(50,40); // test scenarion for when user has x boxes and y keys
+	    }
+	    catch(error){
+		console.log('Error: ',error)
+	    }
+	}
+	runAfterAll();
+	//getInventoryData(75919, "encryptionCountID"); // get fractal encryptions in selected char inv
+        //getInventoryData(70438, "encryptionKeyCountID"); // 70438 encr key id
+
     }
     getTpItems(75919, "encryptionTpCountID"); // get fractal encryptions in TP
+//    calcEncryptionEarnings(parseInt($("#encryptionTpCountID").text())+parseInt($("#encryptionCountID").text()),parseInt($("#keyCountID").text()))
 });
