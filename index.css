@@ -62,3 +62,35 @@ h1,p {
  width: auto;
  align-items: end;
 }
+
+table, tr{
+    color: #c6d5e4;
+    border: 0px solid black;
+    text-align: left;
+    margin: auto;
+    border-collapse: collapse;
+}
+th{
+    text-align: center;
+}
+tr input{
+    border: 0px;
+    text-align: right;
+    background-color: #434343;
+}
+tr:nth-child(odd){
+    background-color: #2d3133;
+}
+
+tr:nth-child(odd) input{
+    background-color: #2d3133;
+    color: #c6d5e4;
+    text-align: right;
+}
+
+
+input[type="number"]{
+    color-scheme: dark;
+    margin:0;
+    padding:0;
+}
