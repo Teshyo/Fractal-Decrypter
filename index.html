@@ -21,73 +21,36 @@
   <input id="keyInput" style="width:30%" type="password" />
   <button id="enterKeyID">enter key</button>
 
-  
-  <div class="container-container">
-    <div class="container">
-        <p style="font-weight: bold;">Profit calculator</p>
-        <table class="inputTable">
-          <tr>
-            <td>Buying deeply discounted keys for 20s (0-30 a day):</td>
-            <td> <input type="number" id="deeplyDiscountedKeysID" value="0" min="0"></td>
-          </tr>
-          <tr>
-            <td>Buying discounted keys for 25s4c (0-30 a day):</td>
-            <td><input type="number" id="discountedKeysID" value="0" min="0"></td>
-          </tr>
-          <tr>
-            <td>Buying keys for 30s:</td>
-            <td><input type="number" id="expensiveKeysID" value="0" min="0"></td>
-          </tr>  
-          <tr>
-            <td>Buying keys with stabilizing matrices (<span id="stabMatrixTPPriceID"></span>):</td>
-            <td><input type="number" id="stabMatrixKeysID" value="0" min="0"></td>
-          </tr>
-          <tr>
-            <td>Buying keys with integrated fractal matrices (each is 10 keys):</td>
-            <td><input type="number" id="integMatrixKeysID" value="0" min="0"></td>
-          </tr>
-          <tr>
-            <td>Buying encryptions from TP(<span id="encryptionTPPriceID"></span>):</td>
-            <td><input type="number" id="TPEncryptionsID" value="0" min="0"></td>
-          </tr>                     
-        </table>
-
-        <p style="font-weight: bold;">Costs and profits</p>
-        <table>
-          <tr>
-            <td>Gold needed:</td>
-            <td> <span type="number" id="goldNeededID"></span></td>
-          </tr>
-          <tr>
-            <td>Fractal relics needed:</td>
-            <td> <span type="number" id="relicsNeededID"></span></td>
-          </tr>
-          <tr>
-            <td>Estimated liquid gold earnings:</td>
-            <td> <span type="number" id="goldMadeCalcID"></span></td>
-          </tr>  
-          <tr>
-            <td>Estimated material gold earnings:</td>
-            <td> <span type="number" id="materialGoldMadeCalcID"></span></td>
-          </tr>                  
-        </table>
-    </div>
-  </div>
+  <div id="profitCalculatorTable"></div>
 
   <div class=container-container>
     <div class=container>
       <div id="inventoryEncryptions"></div>
       <div id="tpEncryptions"></div>
-      <div id="goldInWallet"></div>
+
+      <div class=output-container>
+        <p style="margin-left:12px;color:#FF953F;margin-right:auto">Gold in wallet</p>
+          <div id="goldInWallet"></div>
+      </div>
+      
       <div id="inventoryKeys"></div>
 
 
     </div>
     <div class=container>
       <div id="remainingEncryptions"></div>
-      <div id="liquidGoldEarn"></div>
-      <div id="liquidGoldEarnTotal"></div>
+            <div class=output-container>
+        <p style="margin-left:12px;color:#FF953F;margin-right:auto">Liquid gold earning est.</p>
+        <div id="liquidGoldEarn"></div>
+      </div>
+            <div class=output-container>
+        <p style="margin-left:12px;color:#FF953F;margin-right:auto">Total gold est.</p>
+         <div id="liquidGoldEarnTotal"></div>
+      </div>
+            <div class=output-container>
+        <p style="margin-left:12px;color:#FF953F;margin-right:auto">Material gold earning est.</p>
       <div id="materialGoldEarn"></div>
+      </div>
       <div id="remainingKeys"></div>
     </div>
   </div>

@@ -1,9 +1,14 @@
 $(document).ready(function () {
     //create divs
-    createWalletGoldComponent("goldInWallet","Gold in wallet","Count");
-    createWalletGoldComponent("liquidGoldEarn","Liquid gold earning est.","Earn");
-    createWalletGoldComponent("liquidGoldEarnTotal","Total gold est.","EarnTotal");
-    createWalletGoldComponent("materialGoldEarn","  Material gold earning est.","MaterialEarn");
+    createProfitCalcTable("profitCalculatorTable");
+
+    createWalletGoldComponent("goldInWallet","Count");
+    createWalletGoldComponent("liquidGoldEarn", "Earn");
+    createWalletGoldComponent("liquidGoldEarnTotal", "EarnTotal");
+    createWalletGoldComponent("materialGoldEarn", "MaterialEarn");
+    createWalletGoldComponent("madeCalcID", "MadeCalc");
+    createWalletGoldComponent("materialGoldMadeCalcID", "MaterialGoldMadeCalcID");
+    createWalletGoldComponent("neededCalcID", "NeededCalc");
 
     const encryptionImg = "https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png";
 
@@ -15,14 +20,13 @@ $(document).ready(function () {
     createItemImageComponent("remainingEncryptions", "Fractal encryptions remaining", "encryptionRemainingCountID", encryptionImg, "Fractal Encryption");
     createItemImageComponent("remainingKeys", "Fractal encryption keys left", "encryptionKeyLeftCountID", keyImg, "Fractal Encryption Key");
   
+
     //value prep
     prepareValues();
     
     // set values
 	const runAfterAll = async () => {
 	    try{
-            var waiting = await Promise.all([getTPItemPrice(75919),getTPItemPrice(73248)]);
-            console.log(waiting)
 		    const res = await Promise.all([getCharacterInventories(),getWalletData()])
 		    calcEncryptionEarnings(parseInt($("#encryptionTpCountID").text())+parseInt($("#encryptionCountID").text()),parseInt($("#encryptionKeyCountID").text()));
 		    //calcEncryptionEarnings(50,40); // test scenarion for when user has x boxes and y keys

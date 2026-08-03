@@ -1,7 +1,5 @@
-function createWalletGoldComponent(containerID,string,spanID){
+function createWalletGoldComponent(containerID,spanID){
     $("#"+containerID).html(`
-        <div class=output-container>
-          <p style="margin-left:12px;color:#FF953F">${string}</p>
           <div class=currency-container>
             <span id="gold${spanID}ID"></span>
             <div class="mini-img-container">
@@ -15,8 +13,7 @@ function createWalletGoldComponent(containerID,string,spanID){
             <div class="mini-img-container">
               <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
             </div>
-          </div>
-	</div>`
+          </div>`
     );
 }
 
@@ -32,4 +29,63 @@ function createItemImageComponent(containerID,string,spanID,image,imageAlt){
           </div>
         </div>
 `)
+}
+
+function createProfitCalcTable(containerID) {
+  $("#" + containerID).html(`<div class="container-container">
+    <div class="container">
+        <p style="font-weight: bold;">Profit calculator</p>
+        <table class="inputTable">
+          <tr>
+            <td>Buying deeply discounted keys for 20s (0-30 a day):</td>
+            <td> <input type="number" id="deeplyDiscountedKeysID" value="0" min="0"></td>
+          </tr>
+          <tr>
+            <td>Buying discounted keys for 25s4c (0-30 a day):</td>
+            <td><input type="number" id="discountedKeysID" value="0" min="0"></td>
+          </tr>
+          <tr>
+            <td>Buying keys for 30s:</td>
+            <td><input type="number" id="expensiveKeysID" value="0" min="0"></td>
+          </tr>  
+          <tr>
+            <td>Buying keys with stabilizing matrices (<span id="stabMatrixTPPriceID"></span>):</td>
+            <td><input type="number" id="stabMatrixKeysID" value="0" min="0"></td>
+          </tr>
+          <tr>
+            <td>Buying keys with integrated fractal matrices (each is 10 keys):</td>
+            <td><input type="number" id="integMatrixKeysID" value="0" min="0"></td>
+          </tr>
+          <tr>
+            <td>Buying encryptions from TP(<span id="encryptionTPPriceID"></span>):</td>
+            <td><input type="number" id="TPEncryptionsID" value="0" min="0"></td>
+          </tr>   
+          <tr>
+            <td>Earn encryptions from fractals:</td>
+            <td><input type="number" id="encryptionFromFractalsID" value="0" min="0"></td>
+          </tr>                   
+        </table>
+
+        <p style="font-weight: bold;">Costs and profits</p>
+        <table>
+          <tr>
+            <td>Gold needed:</td>
+            <td><div id="neededCalcID"></div></td>
+          </tr>
+          <tr>
+            <td>Fractal relics needed:</td>
+            <td> <span type="number" id="relicsNeededID"></span></td>
+          </tr>
+          <tr>
+            <td>Estimated liquid gold earnings:</td>
+            <td><div id="madeCalcID"></div></td>
+            
+          </tr>  
+          <tr>
+            <td>Estimated material gold earnings:</td>
+            <td><div id="materialGoldMadeCalcID"></div></td>
+          </tr>                  
+        </table>
+    </div>
+  </div>`)
 }
