@@ -2,13 +2,15 @@ $(document).ready(function () {
     //create divs
     createProfitCalcTable("profitCalculatorTable");
 
-    createWalletGoldComponent("goldInWallet","Count");
-    createWalletGoldComponent("liquidGoldEarn", "Earn");
-    createWalletGoldComponent("liquidGoldEarnTotal", "EarnTotal");
-    createWalletGoldComponent("materialGoldEarn", "MaterialEarn");
-    createWalletGoldComponent("madeCalcID", "MadeCalc");
-    createWalletGoldComponent("materialGoldMadeCalcID", "MaterialGoldMadeCalcID");
-    createWalletGoldComponent("neededCalcID", "NeededCalc");
+    createWalletGoldComponent("goldInWallet","Count", "Gold in wallet");
+    createWalletGoldComponent("liquidGoldEarn", "Earn", "Liquid gold earning est.");
+    createWalletGoldComponent("liquidGoldEarnTotal", "EarnTotal", "Total gold est.");
+    createWalletGoldComponent("materialGoldEarn", "MaterialEarn", "Material gold earning est.");
+
+    createWalletGoldCalcComponent("madeCalcID", "MadeCalc");
+    createWalletGoldCalcComponent("profitCalcID", "ProfitCalc");
+    createWalletGoldCalcComponent("materialGoldMadeCalcID", "MaterialGoldMadeCalc");
+    createWalletGoldCalcComponent("neededCalcID", "NeededCalc");
 
     const encryptionImg = "https://wiki.guildwars2.com/images/0/03/Fractal_Encryption.png";
 

@@ -1,4 +1,4 @@
-function createWalletGoldComponent(containerID,spanID){
+function createWalletGoldCalcComponent(containerID,spanID){
     $("#"+containerID).html(`
           <div class=currency-container>
             <span id="gold${spanID}ID"></span>
@@ -17,6 +17,28 @@ function createWalletGoldComponent(containerID,spanID){
     );
 }
 
+function createWalletGoldComponent(containerID,spanID,string){
+  $("#" + containerID).html(`
+      <div class=output-container>
+        <p style="margin-left:12px;color:#FF953F;margin-right:auto">${string}</p>
+          <div class=currency-container>
+            <span id="gold${spanID}ID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/d/d1/Gold_coin.png" alt="Gold img">
+            </div>
+            <span id="silver${spanID}ID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/3/3c/Silver_coin.png" alt="Silver img">
+            </div>
+            <span id="copper${spanID}ID"></span>
+            <div class="mini-img-container">
+              <img src="https://wiki.guildwars2.com/images/e/eb/Copper_coin.png" alt="Copper img">
+            </div>
+          </div>
+        </div>`
+  );
+}
+
 function createItemImageComponent(containerID,string,spanID,image,imageAlt){
   $("#"+containerID).html(`        
     <div class=output-container>
@@ -32,7 +54,14 @@ function createItemImageComponent(containerID,string,spanID,image,imageAlt){
 }
 
 function createProfitCalcTable(containerID) {
-  $("#" + containerID).html(`<div class="container-container">
+  $("#" + containerID).html(`
+
+  <div style="padding-top:20px;" class="inputTable">
+    <p><input id="quickBuyCheckID" name="quickBuyCheck" type="checkbox">TP quick buy?</input></p>
+    <p><input id="addBoxesCheckID" name="addBoxesCheck" type="checkbox">Add boxes to calculations?</p>
+    <p><input id="addInventoryKeysCheckID" name="addInventoryKeysCheck" type="checkbox">Add keys in inventory to calculations?</p>
+  </div>
+  <div class="container-container">
     <div class="container">
         <p style="font-weight: bold;">Profit calculator</p>
         <table class="inputTable">
@@ -63,7 +92,11 @@ function createProfitCalcTable(containerID) {
           <tr>
             <td>Earn encryptions from fractals:</td>
             <td><input type="number" id="encryptionFromFractalsID" value="0" min="0"></td>
-          </tr>                   
+          </tr>
+         <tr>
+            <td>Earn keys from fractals:</td>
+            <td><input type="number" id="keyFromFractalsID" value="0" min="0"></td>
+          </tr>                      
         </table>
 
         <p style="font-weight: bold;">Costs and profits</p>
@@ -73,18 +106,17 @@ function createProfitCalcTable(containerID) {
             <td><div id="neededCalcID"></div></td>
           </tr>
           <tr>
-            <td>Fractal relics needed:</td>
-            <td> <span type="number" id="relicsNeededID"></span></td>
-          </tr>
+            <td>Estimated material gold earnings:</td>
+            <td><div id="materialGoldMadeCalcID"></div></td>
+          </tr>    
           <tr>
             <td>Estimated liquid gold earnings:</td>
             <td><div id="madeCalcID"></div></td>
-            
-          </tr>  
+          </tr> 
           <tr>
-            <td>Estimated material gold earnings:</td>
-            <td><div id="materialGoldMadeCalcID"></div></td>
-          </tr>                  
+            <td>Estimated liquid gold profit:</td>
+            <td><div id="profitCalcID"></div></td>
+          </tr>                 
         </table>
     </div>
   </div>`)

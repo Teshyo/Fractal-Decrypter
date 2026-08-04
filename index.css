@@ -17,7 +17,6 @@ h1,p {
     margin: auto;
 }
 .container-container{
-    padding: 20px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -42,7 +41,8 @@ h1,p {
     align-items: center;
     margin-left: auto;
     padding-right: 12px;
-
+    padding-left: 12px;
+    justify-content: right;
 }
 .img-container{
     height:32px; width:32px; margin-left: 8px;
@@ -93,4 +93,10 @@ input[type="number"]{
     color-scheme: dark;
     margin:0;
     padding:0;
+}
+input[type="checkbox"]{
+    color-scheme: dark;
+}
+input[type="password"]{
+    color-scheme: dark;
 }
