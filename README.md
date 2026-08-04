@@ -6,9 +6,9 @@ Current features:
 * implement JQuery for button and function responsiveness and more what? retard
 * show estimated liquid and material earnings
 * features working for all account characters
+* create a profit calculator using owned and selected items(make sure to add a calc that shows how much you can earn if buying deeply discounted and boxes from TP)
 
 Upcoming features:
-* create a profit calculator using owned and selected items(make sure to add a calc that shows how much you can earn if buying deeply discounted and boxes from TP)
 * calculator that shows earnings after fractal farm
 * add ci workflows if I dont blow my brains out first fucking web deb ants
 * make web a server that refreshes every 5 minutes, shows countdown or time since last refresh and shows changes if api data updates

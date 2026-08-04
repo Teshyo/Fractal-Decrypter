@@ -1,22 +1,6 @@
 var targetCurrency;
 
 async function getWalletData() {
-    $("#goldCountID").text("-");
-    $("#silverCountID").text("-");
-    $("#copperCountID").text("-");
-    
-    $("#goldEarnID").text("-");
-    $("#silverEarnID").text("-");
-    $("#copperEarnID").text("-");
-
-    $("#goldEarnTotalID").text("-");
-    $("#silverEarnTotalID").text("-");
-    $("#copperEarnTotalID").text("-");
-
-    $("#goldMaterialEarnID").text("-");
-    $("#silverMaterialEarnID").text("-");
-    $("#copperMaterialEarnID").text("-");
-
     const url = `https://api.guildwars2.com/v2/account/wallet?access_token=${localStorage.getItem('gw2_api_key')}`;
     const response = await fetch(url);
     const data = await response.json(); // This turns the JSON into a JavaScript array
@@ -94,7 +78,7 @@ async function getCharacterInventories(){
     $("#encryptionKeyCountID").text(allKeys.toString());
 
     //****************************************************
-    // this works but each character inventory processing is done sequentiall
+    // this works but each character inventory processing is done sequential
     // foreach is synch and does not work with awaits
     // forof does support awaits
     /*
@@ -123,31 +107,12 @@ async function getCharacterInventories(){
     */
 }
 
+async function getTPItemPrice(itemID){
+    const url = `https://api.guildwars2.com/v2/commerce/prices?ids=${itemID}`;
+    const res = await fetch(url);
+    const data = await res.json();
 
-$(document).ready(function () {
-    //value prep
-    $("#goldCountID").text("-");
-    $("#silverCountID").text("-");
-    $("#copperCountID").text("-");
-    $("#encryptionCountID").text("-");
-    $("#encryptionTpCountID").text("-");
-    $("#encryptionKeyCountID").text("-");
-    $("#encryptionRemainingCountID").text("-");
-    $("#encryptionKeyLeftCountID").text("-");
-    
-    // set values
-	const runAfterAll = async () => {
-	    try{
-		//getInventoryData(75919, "encryptionCountID"),getInventoryData(70438, "encryptionKeyCountID")
-		const res = await Promise.all([getCharacterInventories(),getWalletData()])
-		calcEncryptionEarnings(parseInt($("#encryptionTpCountID").text())+parseInt($("#encryptionCountID").text()),parseInt($("#encryptionKeyCountID").text()));
-		//calcEncryptionEarnings(50,40); // test scenarion for when user has x boxes and y keys
-	    }
-	    catch(error){
-		console.log('Error: ',error)
-		runAfterAll();
-	    }
-	}
-	runAfterAll();
-    getTpItems(75919, "encryptionTpCountID"); // get fractal encryptions in TP
-});
+    var itemBuyCost = data[0].buys.unit_price;
+    var itemSellCost = data[0].sells.unit_price
+    return [itemID,itemBuyCost,itemSellCost];
+}
