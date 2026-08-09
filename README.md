@@ -9,6 +9,7 @@ Current features:
 * create a profit calculator using owned and selected items(make sure to add a calc that shows how much you can earn if buying deeply discounted and boxes from TP)
 
 Upcoming features:
+
 * calculator that shows earnings after fractal farm
 * add ci workflows if I dont blow my brains out first fucking web deb ants
 * make web a server that refreshes every 5 minutes, shows countdown or time since last refresh and shows changes if api data updates
@@ -16,4 +17,5 @@ Upcoming features:
 * add loading screens and indicators (x/y character data loaded)
 * add copy api key button
 * add a way to see if you high rolled or low rolled and show the odds of this roll happening (est. liquid earnings = 10g, real = 20g is 1% highroll)
+* make app mobile friendly and dark mode extension friendly
 

@@ -1,0 +1,26 @@
+{
+  "name": "fractal-decrypter",
+  "version": "1.0.0",
+  "description": "A web app that helps to see how profitable fractal encryptions are",
+  "keywords": [
+    "gw2"
+  ],
+  "homepage": "https://github.com/Teshyo/Fractal-Decrypter#readme",
+  "bugs": {
+    "url": "https://github.com/Teshyo/Fractal-Decrypter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Teshyo/Fractal-Decrypter.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \\\"Error: no test specified\\\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
