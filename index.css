@@ -1,13 +1,14 @@
-body{
-    background-color: #434343;
+body {
+    background-color: #222629;
     text-align: center;
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-h1,p {
-    color: #c6d5e4;
+h1, p {
+    color: #E4E9EC;
 }
-.container{
+
+.container {
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -16,7 +17,8 @@ h1,p {
     max-width: 820px;
     margin: auto;
 }
-.container-container{
+
+.container-container {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -24,79 +26,86 @@ h1,p {
     max-width: 820px;
     margin: auto;
 }
-.output-container{
-   display:flex;
-   flex-direction: row;
-   align-items: center;
-   width: 400px;
-   color: #c6d5e4;
-   border:#434343;
-   border-bottom: 1px #c6d5e4;
-   border-width: 2px;
-   border-style: solid;
-   min-height: 68px;
+
+.output-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 400px;
+    color: #E4E9EC;
+    border-color: #222629;
+    border-bottom: 1px solid #7B9EA8;
+    border-width: 2px;
+    border-style: solid;
+    min-height: 68px;
 }
-.currency-container{
-    display:flex;
+
+.currency-container {
+    display: flex;
     align-items: center;
     margin-left: auto;
     padding-right: 12px;
     padding-left: 12px;
     justify-content: right;
 }
-.img-container{
-    height:32px; width:32px; margin-left: 8px;
+
+.img-container {
+    height: 32px; 
+    width: 32px; 
+    margin-left: 8px;
 }
 
-.img-container img{
- height: 100%;
- width: auto;
+.img-container img {
+    height: 100%;
+    width: auto;
 }
 
-.mini-img-container{
-    height:16px; width:16px; margin-inline: 4px;
+.mini-img-container {
+    height: 16px; 
+    width: 16px; 
+    margin-inline: 4px;
 }
 
-.mini-img-container img{
- height: 100%;
- width: auto;
- align-items: end;
+.mini-img-container img {
+    height: 100%;
+    width: auto;
+    align-items: end;
 }
 
-table, tr{
-    color: #c6d5e4;
+table, tr {
+    color: #E4E9EC;
     border: 0px solid black;
     text-align: left;
     margin: auto;
     border-collapse: collapse;
 }
-th{
+
+th {
     text-align: center;
+    color: #7B9EA8;
 }
-tr input{
+
+tr input {
     border: 0px;
     text-align: right;
-    background-color: #434343;
-}
-tr:nth-child(odd){
-    background-color: #2d3133;
+    background-color: #222629;
+    color: #E4E9EC;
 }
 
-tr:nth-child(odd) input{
-    background-color: #2d3133;
-    color: #c6d5e4;
+tr:nth-child(odd) {
+    background-color: #2C3236;
+}
+
+tr:nth-child(odd) input {
+    background-color: #2C3236;
+    color: #E4E9EC;
     text-align: right;
 }
 
-
-input[type="number"]{
+input[type="number"],
+input[type="checkbox"],
+input[type="password"] {
     color-scheme: dark;
-    margin:0;
-    padding:0;
-}
-input[type="checkbox"]{
-    color-scheme: dark;
-}
-input[type="password"]{
-    color-scheme: dark;
+    margin: 0;
+    padding: 0;
 }

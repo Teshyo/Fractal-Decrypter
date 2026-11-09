@@ -57,6 +57,7 @@ async function getInventoryData(itemID, character) {
 
 async function getCharacterInventories(){
     const url = `https://api.guildwars2.com/v2/characters?access_token=${localStorage.getItem('gw2_api_key')}`;
+    console.log({url});
     const res = await fetch(url);
     const names = await res.json();
 
@@ -70,9 +71,11 @@ async function getCharacterInventories(){
 
     const encryptions = await Promise.all(encryptionPromises);
     const keys = await Promise.all(keyPromises)
+    console.log({encryptions});
     
-    var allEncryptions = encryptions.reduce((sum,num) => (sum+num),0)
-    var allKeys = keys.reduce((sum, num)=> (sum+num),0)
+    var allEncryptions = encryptions.reduce((sum, num) => sum + (Number(num) || 0), 0);
+    console.log({allEncryptions});
+    var allKeys = keys.reduce((sum, num)=> (sum+ Number(num) || 0),0)
 
     $("#encryptionCountID").text(allEncryptions.toString());
     $("#encryptionKeyCountID").text(allKeys.toString());
