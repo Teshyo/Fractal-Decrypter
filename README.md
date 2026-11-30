@@ -10,7 +10,7 @@ Current features:
 
 Upcoming features:
 * calculator that shows earnings after fractal farm
-* add ci workflows if I dont blow my brains out first fucking web deb ants
+* add ci workflows
 * make web a server that refreshes every 5 minutes, shows countdown or time since last refresh and shows changes if api data updates
 * add errors messages (key is incorrect, network error)
 * add loading screens and indicators (x/y character data loaded)
